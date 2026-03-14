@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Business Gallery | Minimalist Architecture</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+        /* Custom Masonry column-break fix */
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        /* Smooth fade-in for images */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="selection:bg-gray-100">
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto px-6 pt-16 pb-12 text-center">
+        <h1 class="text-4xl font-light tracking-tight mb-4">Modern Business Gallery</h1>
+        <p class="text-gray-400 font-light max-w-lg mx-auto mb-10 leading-relaxed">
+            A curated collection of minimalist architectural excellence. Explore clean lines, urban landscapes, and natural integration.
+        </p>
+
+        <!-- Vibe Filter Bar -->
+        <div id="filter-bar" class="flex justify-center items-center space-x-2 sm:space-x-4 overflow-x-auto no-scrollbar pb-4">
+            <button data-filter="All" class="filter-btn px-6 py-2 rounded-full border border-gray-100 text-sm font-light transition-all duration-300 hover:bg-gray-50 active:scale-95 bg-black text-white">All</button>
+            <button data-filter="Minimalist" class="filter-btn px-6 py-2 rounded-full border border-gray-100 text-sm font-light transition-all duration-300 hover:bg-gray-50 active:scale-95">Minimalist</button>
+            <button data-filter="Nature" class="filter-btn px-6 py-2 rounded-full border border-gray-100 text-sm font-light transition-all duration-300 hover:bg-gray-50 active:scale-95">Nature</button>
+            <button data-filter="Urban" class="filter-btn px-6 py-2 rounded-full border border-gray-100 text-sm font-light transition-all duration-300 hover:bg-gray-50 active:scale-95">Urban</button>
+        </div>
+    </header>
+
+    <!-- Gallery Container -->
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        <div id="gallery" class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 transition-all duration-500">
+            <!-- Images will be injected here -->
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loader" class="flex justify-center py-12 hidden">
+            <div class="w-6 h-6 border-2 border-gray-200 border-t-black rounded-full animate-spin"></div>
+        </div>
+        
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-50 text-center">
+        <h2 class="text-2xl font-light mb-6">Contact the Creator</h2>
+        <button id="open-contact" class="px-8 py-3 bg-black text-white text-sm font-light rounded-full transition-all duration-300 hover:bg-gray-800 hover:shadow-lg active:scale-95">
+            Get Your Vibe-Coded Site
+        </button>
+        <p class="mt-8 text-gray-400 text-xs font-light uppercase tracking-widest">
+            &copy; 2024 Minimalist Architecture Gallery
+        </p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 opacity-0 pointer-events-none transition-opacity duration-300 px-6">
+        <button id="close-lightbox" class="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <img id="lightbox-img" class="max-h-[85vh] max-w-full object-contain shadow-2xl scale-95 transition-transform duration-300" src="" alt="">
+        <div id="lightbox-caption" class="absolute bottom-10 text-white/60 text-sm font-light"></div>
+    </div>
+
+    <!-- Contact Form Modal -->
+    <div id="contact-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 px-6">
+        <div class="bg-white w-full max-w-md p-10 rounded-sm shadow-2xl scale-95 transition-transform duration-300 relative">
+            <button id="close-contact" class="absolute top-6 right-6 text-gray-400 hover:text-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <h3 class="text-2xl font-light mb-2">Get in Touch</h3>
+            <p class="text-gray-400 text-sm font-light mb-8">Tell us about your next digital vibe.</p>
+            
+            <form id="contact-form" class="space-y-6">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Name</label>
+                    <input type="text" required class="w-full border-b border-gray-100 py-2 focus:outline-none focus:border-black transition-colors font-light text-sm" placeholder="Your Name">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Email</label>
+                    <input type="email" required class="w-full border-b border-gray-100 py-2 focus:outline-none focus:border-black transition-colors font-light text-sm" placeholder="hello@example.com">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Message</label>
+                    <textarea rows="3" required class="w-full border-b border-gray-100 py-2 focus:outline-none focus:border-black transition-colors font-light text-sm resize-none" placeholder="How can we help?"></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-black text-white text-xs uppercase tracking-widest transition-all duration-300 hover:bg-gray-800 active:scale-95">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURATION
+         * We are now using Lorem Picsum (https://picsum.photos) for high-quality architectural placeholders.
+         */
+        const IMAGE_COUNT = 16;
+        
+        // Seed ranges for different "Vibes" to simulate filtering
+        const CATEGORY_SEEDS = {
+            'All': { start: 10, end: 100 },
+            'Minimalist': { start: 101, end: 120 },
+            'Nature': { start: 121, end: 140 },
+            'Urban': { start: 141, end: 160 }
+        };
+
+        const gallery = document.getElementById('gallery');
+        const loader = document.getElementById('loader');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const contactModal = document.getElementById('contact-modal');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let currentFilter = 'All';
+
+        // Initialize
+        init();
+
+        function init() {
+            loadGallery(currentFilter);
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            // Filter Buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    updateFilterUI(btn);
+                    loadGallery(filter);
+                });
+            });
+
+            // Lightbox close
+            lightbox.addEventListener('click', (e) => {
+                if (e.target !== lightboxImg) closeLightbox();
+            });
+
+            // Contact Modal
+            document.getElementById('open-contact').addEventListener('click', openContact);
+            document.getElementById('close-contact').addEventListener('click', closeContact);
+            contactModal.addEventListener('click', (e) => {
+                if (e.target === contactModal) closeContact();
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Vibe message received! We will reach out soon.');
+                closeContact();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    closeContact();
+                }
+            });
+        }
+
+        async function loadGallery(filter) {
+            gallery.innerHTML = '';
+            loader.classList.remove('hidden');
+            
+            // Simulate network delay for a smooth transition
+            await new Promise(r => setTimeout(r, 400));
+
+            const images = generatePicsumImages(filter);
+            renderImages(images);
+            loader.classList.add('hidden');
+        }
+
+        function generatePicsumImages(filter) {
+            const range = CATEGORY_SEEDS[filter] || CATEGORY_SEEDS['All'];
+            const images = [];
+            
+            for (let i = 0; i < IMAGE_COUNT; i++) {
+                // Generate a unique seed based on range and index
+                const seed = range.start + i;
+                // Vary heights slightly for masonry effect
+                const width = 600;
+                const height = 400 + (seed % 5) * 100; // Vary between 400, 500, 600, 700, 800
+                
+                images.push({
+                    id: seed,
+                    url: `https://picsum.photos/seed/${seed}/${width}/${height}`,
+                    alt: `${filter} Architectural Vibe #${i + 1}`,
+                    author: `ID: ${seed}`
+                });
+            }
+            return images;
+        }
+
+        function renderImages(images) {
+            images.forEach((imgData, index) => {
+                const card = document.createElement('div');
+                card.className = 'masonry-item group cursor-pointer relative overflow-hidden border border-gray-100 rounded-sm fade-in';
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                card.innerHTML = `
+                    <div class="overflow-hidden bg-gray-50">
+                        <img 
+                            src="${imgData.url}" 
+                            alt="${imgData.alt}"
+                            class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
+                `;
+
+                card.addEventListener('click', () => openLightbox(imgData.url, imgData.alt));
+                gallery.appendChild(card);
+            });
+        }
+
+        function updateFilterUI(activeBtn) {
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-black', 'text-white');
+            });
+            activeBtn.classList.add('bg-black', 'text-white');
+        }
+
+        function openLightbox(url, caption) {
+            lightboxImg.src = url;
+            lightboxCaption.textContent = caption || '';
+            lightbox.classList.remove('pointer-events-none', 'opacity-0');
+            setTimeout(() => {
+                lightboxImg.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0', 'pointer-events-none');
+            lightboxImg.classList.add('scale-95');
+        }
+
+        function openContact() {
+            contactModal.classList.remove('pointer-events-none', 'opacity-0');
+            contactModal.querySelector('div').classList.remove('scale-95');
+        }
+
+        function closeContact() {
+            contactModal.classList.add('opacity-0', 'pointer-events-none');
+            contactModal.querySelector('div').classList.add('scale-95');
+        }
+    </script>
+</body>
+</html>
